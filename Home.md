@@ -1,4 +1,26 @@
-# typeについて
+# CAAJ仕様
+## フィールドについて
+CAAJの各行は以下のフィールドを持つ
+
+```
+  executed_at: 取引が行われた日時
+  chain: 取引が行われたチェーン。ethereum, bsc等が入る。ブロックチェーン上でなければ取引所
+  platform: 取引が行われたチェーン上のプラットフォーム、pancakeやuniswap等が入る
+  application: プラットフォーム上の具体的な機能。lend, liquidity, IDO, IEO, launchpad等が入る
+  transaction_id: トランザクションIDや取引IDが入る
+  trade_uuid: 後述
+  type: 後述
+  amount: 取引された数量
+  token_symbol: 取引されたコインのシンボル
+  token_original_id: コインのコントラクトアドレス等、コインを一意に特定する情報
+  token_symbol_uuid: トークンオリジナルIDテーブル上で定義されるuuid。トークンオリジナルIDテーブルについては後述
+  caaj_from: コインの移動元
+  caaj_to: コインの移動先
+  comment: コメント
+```
+
+
+## typeについて
 
 typeは現在下記のtypeが定義されている
 
@@ -42,11 +64,14 @@ typeは現在下記のtypeが定義されている
 
 なんらかから借り入れたものを返済した際に使われる
 
-# 仕訳ルールについて
+## 仕訳ルールについて
 
 各トランザクション中のコインの動きは全て[typeについて](https://github.com/ca3-caaip/senkalib/wiki/_new#type%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)で表現される。もし表現し得ない場合は、適宜typeを追加する。
 上記を踏まえた上で具体的なコインの動きについてtypeでどのように表現されるか以下に説明する
 
-## 売買の場合
+### 売買の場合
+
+売買の場合は、必ず2行以上となる
+
 
 
