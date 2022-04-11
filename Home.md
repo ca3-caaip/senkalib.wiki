@@ -79,7 +79,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 売買の場合は、必ず2行以上となる
 
 
-例)
+例) KAVA上で単価100円で10KAVA購入
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -89,10 +89,25 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 ### 貸付の場合
 いわゆるレンディングで貸付ただけでなく、ステーキングに入れた場合もこれに含まれる
 
+例) KAVA上で3KAVA貸出
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 |  | deposit | 3.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+
+
 ### 引出の場合
+
+例) KAVA上で3KAVA貸出解除して1KAVA利息取得
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 |  | withdraw | 4.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 
 
 ### 借入の場合
+
+例) KAVA上で4KAVA（時価160円）借入した
 
 
 ### 返済の場合
