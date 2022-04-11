@@ -109,6 +109,10 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 例) KAVA上で4KAVA（時価160円）借入した
 
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-12 14:00:00 | kava | kava | lend | 0x000000013 |  | borrow | 4.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+
 
 ### 返済の場合
 
