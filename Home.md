@@ -83,8 +83,8 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | get | 10.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
-| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | lose | 1000.00 | jpy | None | 358f241f-7d76-8ea8-acaa-fb297ac84be7 | zzzzzzz | xxxxxxx | NA |
+| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | get | 10.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | lose | 1000.00 | jpy | jpy | 358f241f-7d76-8ea8-acaa-fb297ac84be7 | zzzzzzz | xxxxxxx | NA |
 
 ### 貸付の場合
 いわゆるレンディングで貸付ただけでなく、ステーキングに入れた場合もこれに含まれる
@@ -93,8 +93,14 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 |  | deposit | 3.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 |  | deposit | 3.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
+もしこの時に、compoudでいうcETHみたいな貸付に紐づくトークンを得た場合は
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | deposit | 3.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | get_bonds | 0.12 | None | ckava | None | zzzzzzz | xxxxxxx | NA |
 
 ### 引出の場合
 
@@ -102,7 +108,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 |  | withdraw | 4.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 |  | withdraw | 4.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 
 
 ### 借入の場合
@@ -111,7 +117,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021-10-12 14:00:00 | kava | kava | lend | 0x000000013 |  | borrow | 4.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2021-10-12 14:00:00 | kava | kava | lend | 0x000000013 |  | borrow | 4.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 
 ### 返済の場合
@@ -120,7 +126,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2022-10-12 14:00:00 | kava | kava | lend | 0x000000027 |  | repay | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 14:00:00 | kava | kava | lend | 0x000000027 |  | repay | 7.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 
 ### 流動性供給の場合
@@ -133,7 +139,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2022-10-12 14:00:00 | kava | kava | staking | 0x000000029 |  | get | 5.0 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 14:00:00 | kava | kava | staking | 0x000000029 |  | get | 5.0 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 ### 入金した場合
 
@@ -141,7 +147,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2022-10-12 15:00:00 | kava | kava | kava | 0x000000028 |  | receive | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 15:00:00 | kava | kava | kava | 0x000000028 |  | receive | 7.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 ### 出金した場合
 
@@ -149,7 +155,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2022-10-12 16:00:00 | kava | kava | kava | 0x000000029 |  | send | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 16:00:00 | kava | kava | kava | 0x000000029 |  | send | 7.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 
 ## トークンオリジナルIDテーブル
