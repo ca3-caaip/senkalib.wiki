@@ -154,3 +154,12 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 ## トークンオリジナルIDテーブル
 https://github.com/ca3-caaip/token_original_id
+
+トークンオリジナルIDテーブルは以下のパラメータを持つ
+- symbol_uuid: chainと組み合わせずともコインを一意に特定するための独自に付与したuuid
+- symbol: 対象としているコインのシンボル
+- description: 対象としているコインの説明
+- chain: 対象としているコインが流通しているブロックチェーン
+- original_id: コントラクトアドレス等のchainと組み合わせて対象としているコインを一意に特定できる識別子
+
+解析の際にトークンオリジナルIDテーブルに既に登録されているコインであればトークンオリジナルIDに記載しているデータを元に、CAAJのtoken_symbolフィールドにはsymbolを,CAAAJのtoken_symbol_uuidフィールドにはsymbol_uuidをセットする
