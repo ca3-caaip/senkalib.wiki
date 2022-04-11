@@ -129,9 +129,26 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 | 2022-10-12 14:00:00 | kava | kava | lend | 0x000000027 |  | repay | 7.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 
-### 流動性供給の場合
+### 流動性供給入れた場合
+
+例) KAVA上で10KAVAと10HARD流動性供給して1LP受け取った
 
 
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | deposit | 10.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | deposit | 10.00 | hard | hard | 88050475-ef76-03f7-f02d-658f5ccd7ab6 | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | get_bonds | 1 | None | pool-45673354545 | None | zzzzzzz | xxxxxxx | NA |
+
+### 流動性供給出した場合
+
+例) KAVA上で1LP流動性供給解除して11KAVAと9HARD戻ってきた
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | withdraw | 11.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | withdraw | 9.00 | hard | hard | 88050475-ef76-03f7-f02d-658f5ccd7ab6 | zzzzzzz | xxxxxxx | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | lose_bonds | 1 | None | pool-45673354545 | None | xxxxxxx | zzzzzzz | NA |
 
 ### 報酬を得た場合
 
