@@ -64,7 +64,12 @@ typeは現在下記のtypeが定義されている
 
 なんらかから借り入れたものを返済した際に使われる
 
-## 仕訳ルールについて
+## trade_uuidについて
+CAAJではコインの動きを1行ずつ表現するが、売買等どうしても複数のコインの動きを1まとめにして表現したい場合がある。
+それを実現するために1まとめとするべきコインの動きをまとめるためにtrade_uuidが存在する。
+1まとめにされた行は同じuuidを持つことで1まとめにされたことを表現する
+
+## 解析ルールについて
 
 各トランザクション中のコインの動きは全て[typeについて](https://github.com/ca3-caaip/senkalib/wiki/_new#type%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)で表現される。もし表現し得ない場合は、適宜typeを追加する。
 上記を踏まえた上で具体的なコインの動きについてtypeでどのように表現されるか以下に説明する
@@ -74,4 +79,34 @@ typeは現在下記のtypeが定義されている
 売買の場合は、必ず2行以上となる
 
 
+例)
 
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | get | 10.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+| 2021-10-01 13:00:00 | kava | kava | swap | 0x000000001 | a302095c-eab1-d1ec-cf0f-92649ccb5710 | lose | 1000.00 | jpy | None | 358f241f-7d76-8ea8-acaa-fb297ac84be7 | zzzzzzz | xxxxxxx | NA |
+
+### 貸付の場合
+いわゆるレンディングで貸付ただけでなく、ステーキングに入れた場合もこれに含まれる
+
+### 引出の場合
+
+
+### 借入の場合
+
+
+### 返済の場合
+
+
+### 流動性供給の場合
+
+### 報酬を得た場合
+
+
+### 入金した場合
+
+### 出金した場合
+
+
+## トークンオリジナルIDテーブル
+https://github.com/ca3-caaip/token_original_id
