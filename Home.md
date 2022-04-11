@@ -107,7 +107,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 ### 借入の場合
 
-例) KAVA上で4KAVA（時価160円）借入した
+例) KAVA上で4KAVA借入した
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -116,15 +116,40 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 
 ### 返済の場合
 
+例) KAVA上で7KAVA返済した
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 14:00:00 | kava | kava | lend | 0x000000027 |  | repay | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+
 
 ### 流動性供給の場合
 
+
+
 ### 報酬を得た場合
 
+例）KAVA上で5KAVAステーキング報酬を得た
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 14:00:00 | kava | kava | staking | 0x000000029 |  | get | 5.0 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 ### 入金した場合
 
+例）KAVA上で7KAVA入金された
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 15:00:00 | kava | kava | kava | 0x000000028 |  | receive | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
+
 ### 出金した場合
+
+例）KAVA上で7KAVA出金した
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022-10-12 16:00:00 | kava | kava | kava | 0x000000029 |  | send | 7.00 | kava | None | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 
 
 ## トークンオリジナルIDテーブル
