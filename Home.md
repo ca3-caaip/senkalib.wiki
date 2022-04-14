@@ -18,7 +18,7 @@ CAAJの各行は以下のフィールドを持つ
   trade_uuid: 後述。取引所の場合は取引IDが入る
   type: 後述
   amount: 取引された数量
-  token_symbol: 取引されたコインのシンボル
+  token_symbol: トークンオリジナルIDテーブル上で定義される取引されたコインのシンボル。トークンオリジナルIDテーブルについては後述
   token_original_id: コインのコントラクトアドレス等、コインを一意に特定する情報
   token_symbol_uuid: トークンオリジナルIDテーブル上で定義されるuuid。トークンオリジナルIDテーブルについては後述
   caaj_from: コインの移動元
