@@ -111,12 +111,16 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 | 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | get_bonds | 0.12 | None | ckava | None | zzzzzzz | xxxxxxx | NA |
 
 ### 引出の場合
+引出しをしたトランザクションデータ中では元本と利息が区別されず数量が保存されている場合がある。一方で元本と利息が区別されている場合もあり、それぞれのケースについて記載する
 
-例) KAVA上で3KAVA貸出解除して1KAVA利息取得
+例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別されない場合
+CAAJプラグイン側では元本の数量を把握することを諦めている。従ってCAAJを使う側で数量の管理を行い元本と利息の計算を行う必要がある。
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | withdraw | 4.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+
+例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別されないパターン
 
 
 ### 借入の場合
