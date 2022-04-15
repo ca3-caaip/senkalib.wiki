@@ -87,7 +87,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 売買の場合は、必ず2行以上となる
 
 
-例) KAVA上で単価100円で10KAVA購入
+#### 例) KAVA上で単価100円で10KAVA購入
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 ### 貸付の場合
 いわゆるレンディングで貸付ただけでなく、ステーキングに入れた場合もこれに含まれる
 
-例) KAVA上で3KAVA貸出
+#### 例) KAVA上で3KAVA貸出
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -108,27 +108,44 @@ CAAJではコインの動きを1行ずつ表現するが、売買等どうして
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | deposit | 3.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
-| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | get_bonds | 0.12 | None | ckava | None | zzzzzzz | xxxxxxx | NA |
+| 2021-10-03 13:00:00 | kava | kava | lend | 0x000000003 | 488aa814-1bbd-2783-43fe-f1b4c655a5f8 | get_bonds | 0.12 |  | ckava | None | zzzzzzz | xxxxxxx | NA |
 
 ### 引出の場合
 引出しをしたトランザクションデータ中では元本と利息が区別されず数量が保存されている場合がある。一方で元本と利息が区別されている場合もあり、それぞれのケースについて記載する
 
-#### 貸付に紐付くトークン(債権トークン)がある場合
-例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別できない場合
+
+#### 例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別できない場合
 CAAJプラグイン側では元本の数量を把握することを諦めている。従ってCAAJを使う側で数量の管理を行い元本と利息の計算を行う必要がある。
+
+貸付に紐付くトークン(債権トークン)がない場合
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | withdraw | 4.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 
-例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別できる場合
+貸付に紐付くトークン(債権トークン)がある場合
+
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | withdraw | 4.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | lose_bonds | 0.12 |  | ckava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+
+#### 例) KAVA上で3KAVA貸出解除して1KAVA利息取得。元本と利息が区別できる場合
+
+貸付に紐付くトークン(債権トークン)がない場合
 
 | executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | withdraw | 3.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 | 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | get | 1.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 
+貸付に紐付くトークン(債権トークン)がある場合
 
+| executed_at | chain | platform | application | transaction_id | trade_uuid | type | amount | token_symbol | token_original_id | token_symbol_uuid | caaj_from | caaj_to | comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | withdraw | 3.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | get | 1.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
+| 2021-10-04 13:00:00 | kava | kava | lend | 0x000000004 | c920065c-eb06-f332-585d-ebad05a09083 | lose_bonds | 0.12 |  | ckava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 
 ### 借入の場合
 
@@ -157,7 +174,7 @@ CAAJプラグイン側では元本の数量を把握することを諦めてい�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | deposit | 10.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | xxxxxxx | zzzzzzz | NA |
 | 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | deposit | 10.00 | hard | hard | 88050475-ef76-03f7-f02d-658f5ccd7ab6 | xxxxxxx | zzzzzzz | NA |
-| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | get_bonds | 1 | None | pool-45673354545 | None | zzzzzzz | xxxxxxx | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000027 | 190b718f-3275-5c09-8014-d45ea953dbfd | get_bonds | 1 |  | pool-45673354545 | None | zzzzzzz | xxxxxxx | NA |
 
 ### 流動性供給出した場合
 
@@ -167,7 +184,7 @@ CAAJプラグイン側では元本の数量を把握することを諦めてい�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | withdraw | 11.00 | kava | kava | 1f3cc5f9-8f17-312f-d49a-0553b1a97363 | zzzzzzz | xxxxxxx | NA |
 | 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | withdraw | 9.00 | hard | hard | 88050475-ef76-03f7-f02d-658f5ccd7ab6 | zzzzzzz | xxxxxxx | NA |
-| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | lose_bonds | 1 | None | pool-45673354545 | None | xxxxxxx | zzzzzzz | NA |
+| 2022-10-12 14:00:00 | kava | kava | liquidity | 0x000000031 | 35ad0e14-68f3-57cf-3cc9-e45068b1fedc | lose_bonds | 1 |  | pool-45673354545 | None | xxxxxxx | zzzzzzz | NA |
 
 ### 報酬を得た場合
 
