@@ -18,9 +18,7 @@ CAAJの各行は以下のフィールドを持つ
   trade_uuid: 後述。
   type: 後述
   amount: 取引された数量
-  token_symbol: トークンオリジナルIDテーブル上で定義される取引されたコインのシンボル。トークンオリジナルIDテーブルについては後述
-  token_original_id: コインのコントラクトアドレス等、コインを一意に特定する情報
-  token_symbol_uuid: トークンオリジナルIDテーブル上で定義されるuuid。トークンオリジナルIDテーブルについては後述
+  uti: トークンオリジナルIDテーブル上で定義されるトークンを一意に識別するためのID。utiやトークンオリジナルIDテーブルについては後述
   caaj_from: コインの移動元
   caaj_to: コインの移動先
   comment: コメント
@@ -212,13 +210,17 @@ CAAJプラグイン側では元本の数量を把握することを諦めてい�
 
 
 ## トークンオリジナルIDテーブル
-https://github.com/ca3-caaip/token_original_id
+### テーブル:
+https://github.com/ca3-caaip/token_original_id/blob/master/token_original_id.csv
 
+### 概要:
 トークンオリジナルIDテーブルは以下のパラメータを持つ
-- symbol_uuid: chainと組み合わせずともコインを一意に特定するための独自に付与したuuid
-- symbol: 対象としているコインのシンボル
+- uti: トークンを一意に特定するためのid
+- original_id: コントラクトアドレス等、ブロックチェーン上でトークンを表すデータ
+- platform: original_idがどのチェーン上のものなのかを示す
 - description: 対象としているコインの説明
-- chain: 対象としているコインが流通しているブロックチェーン
-- original_id: コントラクトアドレス等のchainと組み合わせて対象としているコインを一意に特定できる識別子
+- primary: 同じoriginal_idだがplatformが異なる場合には primary が True となっているものを優先的に参照されるべきという指示
 
-解析の際にトークンオリジナルIDテーブルに既に登録されているコインであればトークンオリジナルIDに記載しているデータを元に、CAAJのtoken_symbolフィールドにはsymbolを,CAAAJのtoken_symbol_uuidフィールドにはsymbol_uuidをセットする
+### utiとutnについて補足情報:
+
+### 具体例:
